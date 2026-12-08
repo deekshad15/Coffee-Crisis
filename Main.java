@@ -25,17 +25,17 @@ public class Main {
      */
     private static void createGUI() {
         SwingUtilities.invokeLater(() -> {
-            // Initialize JFrame
-            JFrame frame = new JFrame("Sprite Example");
+            // Initialize JFrame with the Coffee Crisis title
+            JFrame frame = new JFrame("Coffee Crisis");
 
-            // Initialize GamePanel to be a dark green
-            GamePanel panel = new GamePanel(Color.decode("#2f7a30"));
+            // Initialize GamePanel with a neutral cafe-wall backdrop
+            GamePanel panel = new GamePanel(Color.decode("#3b2a1d"));
 
-            // Add 3 PixelSprites to the GamePanel
-            // Courtesy of Veronica Choulga
-            panel.addSprite(new PixelSprite("yellow_ducky.png", 200, 200));
-            panel.addSprite(new PixelSprite("horse_ducky.png", 400, 400));
-            panel.addSprite(new PixelSprite("train_character.png", 400, 100));
+            // Add the top-down cafe environment (drawn first so sprites sit on top)
+            panel.addSprite(new CafeEnvironment(0, 0));
+
+            // Add the barista character standing near the service counter
+            panel.addSprite(new BaristaSprite(560, 240, 90));
 
             // Set up the frame parameters and make visible
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
